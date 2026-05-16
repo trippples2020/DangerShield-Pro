@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DangerShield Pro — Live 4K Wireframe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-wrap">
+    <div class="orb o1"></div><div class="orb o2"></div>
+    <div class="orb o3"></div><div class="orb o4"></div>
+</div>
+
+<!-- TOAST -->
+<div class="tc" id="TC"></div>
+
+<!-- HEADER -->
+<header class="hdr">
+    <div class="logo">
+        <div class="logo-icon">🛡️</div>
+        <div>
+            <div class="logo-name">DangerShield Pro</div>
+            <div class="logo-sub">Live 4K Wireframe Intelligence</div>
+        </div>
+    </div>
+    <div class="hdr-right">
+        <div class="status-chip chip-safe" id="statusChip">
+            <span class="sdot" style="background:var(--s);"></span>
+            <span id="statusTxt">SAFE</span>
+        </div>
+        <div class="hbtn" onclick="openNotif()">🔔<span class="hbadge" id="nBadge">5</span></div>
+        <div class="hbtn" onclick="doSOS()">🆘</div>
+    </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+    <div class="ni on" onclick="goTab('live',this)"><span class="ni-icon">📡</span><span>Live 4K</span></div>
+    <div class="ni" onclick="goTab('dashboard',this)"><span class="ni-icon">📊</span><span>Dashboard</span></div>
+    <div class="ni" onclick="goTab('map',this)"><span class="ni-icon">🗺️</span><span>Map</span></div>
+    <div class="ni" onclick="goTab('zones',this)"><span class="ni-icon">🔲</span><span>Zones</span></div>
+    <div class="ni" onclick="goTab('escape',this)"><span class="ni-icon">🚪</span><span>Escape</span></div>
+    <div class="ni" onclick="goTab('sms',this)"><span class="ni-icon">💬</span><span>Auto SMS</span></div>
+    <div class="ni" onclick="goTab('contacts',this)"><span class="ni-icon">👥</span><span>Contacts</span></div>
+    <div class="ni" onclick="goTab('follower',this)"><span class="ni-icon">👁️</span><span>Follower</span></div>
+    <div class="ni" onclick="goTab('payment',this)"><span class="ni-icon">💳</span><span>Plans</span></div>
+    <div class="ni" onclick="goTab('settings',this)"><span class="ni-icon">⚙️</span><span>Settings</span></div>
+</nav>
+
+<main class="main">
+
+<!-- ===================== LIVE 4K WIREFRAME ===================== -->
+<div class="tab on" id="tab-live">
+
+    <!-- Location chips -->
+    <div class="loc-strip" id="locStrip">
+        <div class="loc-chip on" onclick="setLocation('home',this)"><span class="loc-dot" style="background:var(--s);"></span>🏠 Home</div>
+        <div class="loc-chip" onclick="setLocation('street',this)"><span class="loc-dot" style="background:var(--w);"></span>🛣️ Street</div>
+        <div class="loc-chip" onclick="setLocation('office',this)"><span class="loc-dot" style="background:var(--b);"></span>🏢 Office</div>
+        <div class="loc-chip" onclick="setLocation('mall',this)"><span class="loc-dot" style="background:var(--p);"></span>🏬 Mall</div>
+        <div class="loc-chip" onclick="setLocation('parking',this)"><span class="loc-dot" style="background:var(--w);"></span>🅿️ Parking</div>
+        <div class="loc-chip" onclick="setLocation('park',this)"><span class="loc-dot" style="background:var(--s);"></span>🌳 Park</div>
+        <div class="loc-chip" onclick="setLocation('danger',this)"><span class="loc-dot" style="background:var(--d);"></span>⚠️ Danger Zone</div>
+    </div>
+
+    <!-- MAIN WIREFRAME DISPLAY -->
+    <div class="live-wf-container mb14" id="liveWFContainer">
+        <canvas id="liveWF" class="live-wf-canvas"></canvas>
+        <div class="scanlines"></div>
+        <div class="scan-beam-v"></div>
+        <div class="scan-beam-h"></div>
+
+        <!-- HUD Top Left -->
+        <div class="wf-hud">
+            <div class="wf-hud-line"><span class="hud-label">MODE ▶</span><span class="hud-val hud-cyan" id="hudMode">BLACK & WHITE 4K</span></div>
+            <div class="wf-hud-line"><span class="hud-label">RES  ▶</span><span class="hud-val hud-white">3840 × 2160</span></div>
+            <div class="wf-hud-line"><span class="hud-label">FPS  ▶</span><span class="hud-val hud-green" id="hudFPS">60</span></div>
+            <div class="wf-hud-line"><span class="hud-label">SUBJ ▶</span><span class="hud-val hud-red" id="hudSubj">0</span></div>
+            <div class="wf-hud-line"><span class="hud-label">ZONE ▶</span><span class="hud-val hud-yellow" id="hudZone">HOME</span></div>
+            <div class="wf-hud-line"><span class="hud-label">DIST ▶</span><span class="hud-val hud-cyan" id="hudDist">0.0m</span></div>
+            <div class="wf-hud-line"><span class="hud-label">TIME ▶</span><span class="hud-val hud-white" id="hudTime">--:--:--</span></div>
+            <div class="wf-hud-line"><span class="hud-label">THRТ ▶</span><span class="hud-val" id="hudThreat" style="color:var(--s);">CLEAR</span></div>
+        </div>
+
+        <!-- Location center top -->
+        <div class="wf-loc-bar" id="wfLocBar">📍 HOME — 40.7128°N 74.0060°W</div>
+
+        <!-- 4K badge top right -->
+        <div class="badge-4k">4K UHD • LIVE</div>
+
+        <!-- Mode selector bottom -->
+        <div class="wf-mode-bar">
+            <div class="wf-mbtn on" onclick="setWFMode('bw',this)">B&W</div>
+            <div class="wf-mbtn" onclick="setWFMode('transparent',this)">XRAY</div>
+            <div class="wf-mbtn" onclick="setWFMode('night',this)">NIGHT</div>
+            <div class="wf-mbtn" onclick="setWFMode('3d',this)">3D</div>
+            <div class="wf-mbtn" onclick="setWFMode('thermal',this)">THERMAL</div>
+            <div class="wf-mbtn" onclick="setWFMode('neon',this)">NEON</div>
+        </div>
+
+        <!-- Bottom HUD -->
+        <div class="wf-hud-bottom">
+            <div class="wf-hud-bottom-col">
+                <div class="wf-hud-stat"><span class="col-m">X:</span><span class="col-c fw7" id="posX">0.00</span></div>
+                <div class="wf-hud-stat"><span class="col-m">Y:</span><span class="col-c fw7" id="posY">0.00</span></div>
+                <div class="wf-hud-stat"><span class="col-m">Z:</span><span class="col-c fw7" id="posZ">0.00</span></div>
+                <div class="wf-hud-stat"><span class="col-m">SPEED:</span><span class="col-s fw7" id="posSpd">0 km/h</span></div>
+            </div>
+            <div class="wf-hud-bottom-col">
+                <div class="wf-hud-stat"><span class="col-m">ALT:</span><span class="col-w fw7" id="posAlt">12m</span></div>
+                <div class="wf-hud-stat"><span class="col-m">HEADING:</span><span class="col-c fw7" id="posHead">N 0°</span></div>
+                <div class="wf-hud-stat" id="dangerStatus"><span class="col-s">● SAFE</span></div>
+            </div>
+        </div>
+
+        <!-- Danger border overlay -->
+        <div class="wf-danger-overlay" id="wfDangerOverlay"></div>
+    </div>
+
+    <!-- Wireframe info stats -->
+    <div class="wf-info-grid mb14">
+        <div class="wf-info-box">
+            <div class="wf-info-title">📍 LOCATION</div>
+            <div class="wf-info-val" id="infoLoc">HOME</div>
+            <div class="wf-info-sub" id="infoCoords">40.7128°N 74.0060°W</div>
+        </div>
+        <div class="wf-info-box">
+            <div class="wf-info-title">👤 SUBJECTS DETECTED</div>
+            <div class="wf-info-val col-d" id="infoSubj">0</div>
+            <div class="wf-info-sub">In wireframe view</div>
+        </div>
+        <div class="wf-info-box">
+            <div class="wf-info-title">⚠️ THREAT LEVEL</div>
+            <div class="wf-info-val col-s" id="infoThreat">CLEAR</div>
+            <div class="wf-info-sub" id="infoThreatSub">All zones secure</div>
+        </div>
+        <div class="wf-info-box">
+            <div class="wf-info-title">📡 DETECTION RANGE</div>
+            <div class="wf-info-val col-c">60 MIN</div>
+            <div class="wf-info-sub">Scanning ahead</div>
+        </div>
+        <div class="wf-info-box">
+            <div class="wf-info-title">🎯 WIREFRAME MODE</div>
+            <div class="wf-info-val col-c" id="infoMode">B&W 4K</div>
+            <div class="wf-info-sub">3840×2160 @ 60fps</div>
+        </div>
+        <div class="wf-info-box">
+            <div class="wf-info-title">🛡️ ZONES ACTIVE</div>
+            <div class="wf-info-val col-s">4</div>
+            <div class="wf-info-sub">2 restricted • 2 safe</div>
+        </div>
+    </div>
+
+    <!-- Controls row -->
+    <div class="fac g10 mb14" style="flex-wrap:wrap;">
+        <button class="btn bd" onclick="simDanger()">🔴 Simulate Danger Zone</button>
+        <button class="btn bs" onclick="simSafe()">✅ Return to Safe</button>
+        <button class="btn bp" onclick="simFollower()">👁️ Simulate Follower</button>
+        <button class="btn bg2" onclick="addSubject()">➕ Add Subject</button>
+        <button class="btn bg2" onclick="clearSubjects()">🗑️ Clear Subjects</button>
+    </div>
+</div>
+
+<!-- ===================== DASHBOARD ===================== -->
+<div class="tab" id="tab-dashboard">
+    <div class="g4 mb14">
+        <div class="stat"><div class="snum col-d">3</div><div class="slbl">Active Threats</div></div>
+        <div class="stat"><div class="snum col-s">4</div><div class="slbl">Safe Zones</div></div>
+        <div class="stat"><div class="snum col-c">6</div><div class="slbl">SMS Contacts</div></div>
+        <div class="stat"><div class="snum col-w">1</div><div class="slbl">Follower Alert</div></div>
+    </div>
+    <div class="g2">
+        <div class="card">
+            <div class="ct">🔴 Threat Radar<span class="cbadge cb-b">60 MIN</span></div>
+            <div style="display:flex;flex-direction:column;align-items:center;">
+                <canvas id="radarC" width="240" height="240" style="border-radius:50%;box-shadow:0 0 35px rgba(0,229,255,.08);"></canvas>
+                <div style="text-align:center;margin-top:11px;">
+                    <div style="font-size:1.7rem;font-weight:900;color:var(--c);font-family:'Space Grotesk',sans-serif;">60 min</div>
+                    <div class="fxs col-m">Scanning ahead of your route</div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="ct">⚠️ Active Threats<span class="cbadge cb-d" id="tBadge">3 FOUND</span></div>
+            <div id="threatList"></div>
+        </div>
+        <div class="card">
+            <div class="ct">🚨 Zone Intrusions<span class="cbadge cb-d">LIVE</span></div>
+            <div id="intruList"></div>
+        </div>
+        <div class="card">
+            <div class="ct">💬 Auto SMS Status<span class="cbadge cb-s">ACTIVE</span></div>
+            <div class="fxs col-m mb12">SMS sent automatically when you enter danger zones.</div>
+            <div id="smsQuick"></div>
+            <button class="btn bp bfull mt12 bsm" onclick="testSMSAll()">📤 Send Test SMS to All</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== MAP ===================== -->
+<div class="tab" id="tab-map">
+    <div class="map-wrap" style="height:540px;">
+        <canvas id="mapC" style="width:100%;height:100%;"></canvas>
+        <div class="map-overlay-top">
+            <div class="mbtn on" onclick="setMV('normal',this)">Normal</div>
+            <div class="mbtn" onclick="setMV('3d',this)">3D</div>
+            <div class="mbtn" onclick="setMV('wire',this)">Wire</div>
+        </div>
+        <div class="map-overlay-right">
+            <div class="mibtn" onclick="mZ(1)">+</div>
+            <div class="mibtn" onclick="mZ(-1)">−</div>
+            <div class="mibtn" onclick="mC()">⊕</div>
+        </div>
+        <div class="map-legend">
+            <div class="leg-row"><div class="leg-dot" style="background:var(--b)"></div>You</div>
+            <div class="leg-row"><div class="leg-dot" style="background:var(--d)"></div>Threat</div>
+            <div class="leg-row"><div class="leg-dot" style="background:var(--s)"></div>Safe Zone</div>
+            <div class="leg-row"><div class="leg-dot" style="background:var(--w)"></div>Danger Zone</div>
+            <div class="leg-row"><div class="leg-dot" style="background:var(--p)"></div>Follower</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== ZONES ===================== -->
+<div class="tab" id="tab-zones">
+    <div class="g2">
+        <div class="card">
+            <div class="ct">🏠 Zone Editor</div>
+            <div style="position:relative;background:#04040c;border-radius:13px;overflow:hidden;border:1px solid var(--border);height:320px;">
+                <canvas id="zoneC" style="width:100%;height:100%;cursor:crosshair;"></canvas>
+            </div>
+            <div class="fac g8 mt10 mb12" style="flex-wrap:wrap;">
+                <div class="wf-mbtn on" onclick="setZT('rect',this)">▢ Rect</div>
+                <div class="wf-mbtn" onclick="setZT('circle',this)">◯ Circle</div>
+                <div class="wf-mbtn" onclick="clearZone()">🗑️ Clear</div>
+            </div>
+            <div class="ig"><label class="il">Zone Name</label><input class="inp" id="zName" placeholder="e.g., Front Door"></div>
+            <div class="ig"><label class="il">Zone Type</label>
+                <select class="inp" id="zType">
+                    <option value="restricted">🚫 Restricted</option>
+                    <option value="safe">✅ Safe Zone</option>
+                    <option value="monitor">👁️ Monitor</option>
+                </select>
+            </div>
+            <div class="ig"><label class="il">Auto SMS on Breach</label>
+                <select class="inp" id="zSMS">
+                    <option value="all">📤 ALL Contacts</option>
+                    <option value="high">🔴 High Priority Only</option>
+                    <option value="none">❌ No SMS</option>
+                </select>
+            </div>
+            <button class="btn bp bfull" onclick="saveZone()">💾 Save Zone</button>
+        </div>
+        <div class="card">
+            <div class="ct">📋 Active Zones</div>
+            <div id="zoneList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== ESCAPE ===================== -->
+<div class="tab" id="tab-escape">
+    <div class="map-wrap" style="height:540px;position:relative;">
+        <canvas id="escC" style="width:100%;height:100%;"></canvas>
+        <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(2,2,6,.95);border-top:1px solid var(--border);backdrop-filter:blur(30px);padding:13px;border-radius:0 0 18px 18px;">
+            <div class="fjb mb8">
+                <div><div class="fw7 col-s">🚪 Escape Routes — 3 Available</div><div class="fxs col-m">AI recommended fastest route highlighted</div></div>
+                <button class="btn bs bsm" onclick="startNav()">▶ Navigate</button>
+            </div>
+            <div class="fac g8" style="flex-wrap:wrap;">
+                <div class="route-o sel" onclick="selR(0,this)" style="flex:1;min-width:90px;padding:9px;border-radius:11px;border:1px solid var(--border);background:rgba(0,230,118,.08);text-align:center;cursor:pointer;transition:all .3s;border-color:rgba(0,230,118,.35);">
+                    <div style="font-size:1.1rem;font-weight:900;color:var(--s);font-family:'Space Grotesk',sans-serif;">2 min</div>
+                    <div class="fxss col-m">180m · Back Exit</div>
+                </div>
+                <div class="route-o" onclick="selR(1,this)" style="flex:1;min-width:90px;padding:9px;border-radius:11px;border:1px solid var(--border);background:var(--glass);text-align:center;cursor:pointer;transition:all .3s;">
+                    <div style="font-size:1.1rem;font-weight:900;color:var(--s);font-family:'Space Grotesk',sans-serif;">4 min</div>
+                    <div class="fxss col-m">350m · Main Road</div>
+                </div>
+                <div class="route-o" onclick="selR(2,this)" style="flex:1;min-width:90px;padding:9px;border-radius:11px;border:1px solid var(--border);background:var(--glass);text-align:center;cursor:pointer;transition:all .3s;">
+                    <div style="font-size:1.1rem;font-weight:900;color:var(--c);font-family:'Space Grotesk',sans-serif;">6 min</div>
+                    <div class="fxss col-m">500m · Police</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== AUTO SMS ===================== -->
+<div class="tab" id="tab-sms">
+    <div class="g2">
+        <div>
+            <div class="card mb12">
+                <div class="ct">💬 Auto SMS Settings<span class="cbadge cb-s">AUTO ON</span></div>
+                <div class="fxs col-m mb12" style="line-height:1.6;">When you enter a <strong style="color:var(--d);">danger zone</strong>, an SMS is automatically sent to selected contacts with your GPS location, time, and threat type.</div>
+                <div class="ig"><label class="il">Custom SMS Message</label>
+                    <textarea class="inp" id="smsMsg">🚨 DANGER ALERT — DangerShield Pro
+
+I have entered a DANGER ZONE!
+
+📍 Location: [AUTO-GPS]
+⏰ Time: [AUTO-TIME]
+⚠️ Threat: [THREAT-TYPE]
+🗺️ Map: maps.google.com/?q=[GPS]
+
+Please help me or call emergency services!
+
+— Sent automatically by DangerShield Pro</textarea>
+                </div>
+                <div class="ig"><label class="il">Trigger Condition</label>
+                    <select class="inp" id="smsTrig">
+                        <option value="auto">🔴 Auto — Danger Zone Entry</option>
+                        <option value="sos">🆘 SOS Button Only</option>
+                        <option value="follower">👁️ Follower Detected</option>
+                        <option value="all">⚡ All Conditions</option>
+                    </select>
+                </div>
+                <div class="ig"><label class="il">Send Delay</label>
+                    <select class="inp">
+                        <option>Immediately (0 sec)</option>
+                        <option>After 10 seconds</option>
+                        <option>After 30 seconds</option>
+                    </select>
+                </div>
+                <div class="fac g8">
+                    <button class="btn bd" onclick="simDanger()">🔴 Test Danger Entry</button>
+                    <button class="btn bg2 bsm" onclick="testSMSAll()">📤 Test SMS</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="ct">📜 SMS Send Log</div>
+                <div class="sms-log" id="smsLog">
+                    <div class="sms-li"><span>✅</span><span style="color:var(--s);">SMS sent to Mom +1 555 0101 — 2 min ago</span></div>
+                    <div class="sms-li"><span>✅</span><span style="color:var(--s);">SMS sent to Dad +1 555 0102 — 2 min ago</span></div>
+                    <div class="sms-li"><span>⏳</span><span style="color:var(--w);">Pending — Emma +1 555 0105</span></div>
+                    <div class="sms-li"><span>✅</span><span style="color:var(--s);">Test SMS all contacts — 1 hr ago</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="ct">👥 SMS Recipients<button class="btn bp bsm" onclick="goTab('contacts',document.querySelectorAll('.ni')[6])">+ Add</button></div>
+            <div class="fxs col-m mb12">Choose who gets automatic danger SMS alerts:</div>
+            <div id="smsRecs"></div>
+            <div style="margin-top:14px;padding:13px;background:rgba(0,229,255,.04);border-radius:13px;border:1px solid rgba(0,229,255,.12);">
+                <div class="fxs fw7 col-c mb8">📱 SMS Preview</div>
+                <div class="fxs col-m mono" style="background:rgba(0,0,0,.35);border-radius:9px;padding:11px;white-space:pre-line;line-height:1.6;" id="smsPreview">🚨 DANGER ALERT!
+📍 40.7128°N, 74.0060°W
+⏰ 14:32:05
+⚠️ Suspicious Activity
+Please help me NOW!</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== CONTACTS ===================== -->
+<div class="tab" id="tab-contacts">
+    <div class="g2">
+        <div class="card">
+            <div class="ct">➕ Add Emergency Contact</div>
+            <div class="ig"><label class="il">Full Name</label><input class="inp" id="cName" placeholder="e.g., Sarah Johnson"></div>
+            <div class="ig"><label class="il">Phone Number</label><input class="inp" id="cPhone" type="tel" placeholder="+1 234 567 8900"></div>
+            <div class="ig"><label class="il">Relationship</label>
+                <select class="inp" id="cRel">
+                    <option value="mother">👩 Mother</option>
+                    <option value="father">👨 Father</option>
+                    <option value="spouse">💑 Spouse</option>
+                    <option value="sibling">👫 Sibling</option>
+                    <option value="friend">🤝 Friend</option>
+                    <option value="guardian">👮 Guardian</option>
+                    <option value="other">👤 Other</option>
+                </select>
+            </div>
+            <div class="ig"><label class="il">Alert Priority</label>
+                <select class="inp" id="cPrio">
+                    <option value="high">🔴 High — All Alerts</option>
+                    <option value="medium">🟡 Medium — Danger Only</option>
+                    <option value="low">🟢 Low — SOS Only</option>
+                </select>
+            </div>
+            <div class="ig"><label class="il">Receive Auto SMS?</label>
+                <select class="inp" id="cSMS">
+                    <option value="yes">✅ Yes — Auto SMS Enabled</option>
+                    <option value="no">❌ No — Manual Only</option>
+                </select>
+            </div>
+            <button class="btn bp bfull" onclick="addContact()">➕ Add Contact</button>
+        </div>
+        <div class="card">
+            <div class="ct">📋 Emergency Contacts<span class="cbadge cb-b" id="cCount">0</span></div>
+            <div id="contactList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== FOLLOWER ===================== -->
+<div class="tab" id="tab-follower">
+    <div id="follAlert" style="display:none;" class="card mb12" style="background:rgba(255,23,68,.06);border-color:rgba(255,23,68,.25);animation:borderAnim 1.5s infinite;">
+        <div class="fac g10 mb12">
+            <div style="width:40px;height:40px;background:rgba(255,23,68,.18);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">⚠️</div>
+            <div><div class="fw7 col-d" style="font-size:.95rem;">FOLLOWER DETECTED!</div><div class="fxs col-m">Someone has been following your route for ~15 minutes</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;">
+            <div style="text-align:center;padding:11px;background:rgba(0,0,0,.35);border-radius:11px;"><div style="font-size:1.4rem;font-weight:900;color:var(--d);font-family:'Space Grotesk',sans-serif;">15m</div><div class="fxss col-m">Duration</div></div>
+            <div style="text-align:center;padding:11px;background:rgba(0,0,0,.35);border-radius:11px;"><div style="font-size:1.4rem;font-weight:900;color:var(--d);font-family:'Space Grotesk',sans-serif;">45m</div><div class="fxss col-m">Distance</div></div>
+            <div style="text-align:center;padding:11px;background:rgba(0,0,0,.35);border-radius:11px;"><div style="font-size:1.4rem;font-weight:900;color:var(--d);font-family:'Space Grotesk',sans-serif;">87%</div><div class="fxss col-m">Confidence</div></div>
+        </div>
+    </div>
+    <div class="card mb12">
+        <div class="ct">👁️ Follower Detection Map<div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="map-wrap" style="height:300px;"><canvas id="follC" style="width:100%;height:100%;"></canvas></div>
+        <div class="fac g8 mt10">
+            <button class="btn bd" onclick="simFollower()">🔴 Simulate Follower</button>
+            <button class="btn bg2" onclick="resetFollower()">↺ Reset</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== PAYMENT ===================== -->
+<div class="tab" id="tab-payment">
+    <div style="font-size:1.1rem;font-weight:800;font-family:'Space Grotesk',sans-serif;margin-bottom:13px;">💳 Choose Your Plan</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin-bottom:22px;">
+        <div class="plan-card pf" onclick="selPlan('free',this)">
+            <div class="pname col-m">Free</div>
+            <div class="pprice">$0</div><div class="pperiod">forever</div>
+            <ul class="pf-list">
+                <li><span class="fc">✓</span>3 Contacts</li>
+                <li><span class="fc">✓</span>Basic Detection</li>
+                <li><span class="fx">✗</span>Auto SMS</li>
+                <li><span class="fx">✗</span>4K Wireframe All Locations</li>
+                <li><span class="fx">✗</span>Follower Detection</li>
+                <li><span class="fx">✗</span>Night Vision</li>
+            </ul>
+            <button class="btn bg2 bfull mt10">Current Plan</button>
+        </div>
+        <div class="plan-card pp sel" onclick="selPlan('pro',this)">
+            <div class="ptag ptag-b">⭐ BEST</div>
+            <div class="pname" style="background:linear-gradient(135deg,var(--b),var(--c));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Pro</div>
+            <div class="pprice" style="background:linear-gradient(135deg,var(--b),var(--c));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">$9.99</div><div class="pperiod">/ month</div>
+            <ul class="pf-list">
+                <li><span class="fc">✓</span>Unlimited Contacts</li>
+                <li><span class="fc">✓</span><strong>Auto SMS Alerts</strong></li>
+                <li><span class="fc">✓</span><strong>4K Wireframe ALL Locations</strong></li>
+                <li><span class="fc">✓</span>Follower Detection</li>
+                <li><span class="fc">✓</span>Night Vision Mode</li>
+                <li><span class="fc">✓</span>3D Escape Map</li>
+            </ul>
+            <button class="btn bp bfull mt10" onclick="openPay('pro')">Get Pro →</button>
+        </div>
+        <div class="plan-card pe" onclick="selPlan('elite',this)">
+            <div class="ptag ptag-g">🔥 TOP</div>
+            <div class="pname" style="background:linear-gradient(135deg,var(--g),#ff8f00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Elite</div>
+            <div class="pprice" style="background:linear-gradient(135deg,var(--g),#ff8f00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">$24.99</div><div class="pperiod">/ month</div>
+            <ul class="pf-list">
+                <li><span class="fc">✓</span>Everything in Pro</li>
+                <li><span class="fc">✓</span>Priority SMS Delivery</li>
+                <li><span class="fc">✓</span>AI Threat Prediction</li>
+                <li><span class="fc">✓</span>International SMS</li>
+                <li><span class="fc">✓</span>Family Tracking</li>
+                <li><span class="fc">✓</span>24/7 Support</li>
+            </ul>
+            <button class="btn bprem bfull mt10" onclick="openPay('elite')">Get Elite →</button>
+        </div>
+    </div>
+
+    <div class="pay-form" id="payForm" style="display:none;max-width:500px;margin:0 auto;">
+        <div style="font-size:.95rem;font-weight:700;margin-bottom:14px;">💳 <span id="payTitle">Complete Payment</span></div>
+        <div style="padding:10px 13px;background:rgba(41,121,255,.06);border:1px solid rgba(41,121,255,.2);border-radius:11px;margin-bottom:14px;font-size:.78rem;color:var(--c);">🔐 Secured by Stripe · 256-bit SSL Encryption</div>
+        <div class="ig"><label class="il">Cardholder Name</label><input class="inp" id="pName" placeholder="John Doe"></div>
+        <div class="ig"><label class="il">Card Number</label>
+            <div class="card-iw"><input class="inp" id="pCard" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)"><div class="card-icons">💳</div></div>
+        </div>
+        <div class="inp-row">
+            <div class="ig"><label class="il">Expiry</label><input class="inp" id="pExp" placeholder="MM / YY" maxlength="7" oninput="fmtExp(this)"></div>
+            <div class="ig"><label class="il">CVV</label><input class="inp" id="pCVV" placeholder="123" maxlength="3" type="password"></div>
+        </div>
+        <div class="ig"><label class="il">Email</label><input class="inp" id="pEmail" placeholder="you@example.com" type="email"></div>
+        <div class="ig"><label class="il">Country</label>
+            <select class="inp" id="pCountry">
+                <option>United States</option><option>United Kingdom</option><option>Canada</option>
+                <option>Australia</option><option>South Africa</option><option>Nigeria</option><option>Other</option>
+            </select>
+        </div>
+        <button class="btn bp blg bfull" onclick="procPay()" id="payBtn">🔒 Pay <span id="payAmt">$9.99</span> Now</button>
+        <div class="secure">🔒 Payments secured · Cancel anytime · No hidden fees</div>
+    </div>
+</div>
+
+<!-- ===================== SETTINGS ===================== -->
+<div class="tab" id="tab-settings">
+    <div style="max-width:580px;">
+        <div class="card mb12">
+            <div class="ct col-c">🔔 Notifications & SMS</div>
+            <div class="sr"><div><div class="sl">Auto SMS on Danger Zone</div><div class="ss">Send text automatically when entering danger</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="sr"><div><div class="sl">SMS on Follower Detection</div><div class="ss">Alert contacts when someone follows you</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="sr"><div><div class="sl">Push Notifications</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="sr"><div><div class="sl">SMS ALL on SOS</div><div class="ss">Text everyone when SOS is pressed</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="sr"><div><div class="sl">Vibration Alerts</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        </div>
+        <div class="card mb12">
+            <div class="ct col-c">📡 Live 4K Wireframe</div>
+            <div class="sr"><div><div class="sl">Wireframe at ALL Locations</div><div class="ss">Show 4K wireframe everywhere you go</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="sr"><div><div class="sl">Auto-Switch on Danger</div><div class="ss">Switch to night vision in danger zones</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="sr"><div><div class="sl">Subject Detection</div><div class="ss">Wireframe people around you</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="sr"><div><div class="sl">Resolution</div></div>
+                <select class="inp" style="width:110px;"><option>4K UHD</option><option>1080p</option><option>720p</option></select>
+            </div>
+            <div class="sr"><div><div class="sl">Default Mode</div></div>
+                <select class="inp" style="width:130px;"><option>Black & White</option><option>Night Vision</option><option>3D Wireframe</option><option>Thermal</option><option>Neon</option></select>
+            </div>
+        </div>
+        <div class="card mb12">
+            <div class="ct col-c">📡 Detection</div>
+            <div class="sr"><div><div class="sl">Detection Range</div><div class="ss">Minutes ahead to scan</div></div>
+                <div class="fac g8"><input type="range" min="15" max="120" value="60" oninput="document.getElementById('rV').textContent=this.value+'m'" style="width:90px;"><span id="rV" class="fxs col-c">60m</span></div>
+            </div>
+            <div class="sr"><div><div class="sl">Follower Sensitivity</div></div>
+                <div class="fac g8"><input type="range" min="1" max="10" value="7" style="width:90px;"><span class="fxs col-c">High</span></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="ct col-c">🔐 Privacy</div>
+            <div class="sr"><div><div class="sl">Share Location with Contacts</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="sr"><div><div class="sl">End-to-End Encryption</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="sr"><div><div class="sl">Data Collection</div><div class="ss">Anonymous usage analytics</div></div><div class="tog" onclick="this.classList.toggle('on')"></div></div>
+        </div>
+    </div>
+</div>
+
+</main>
+
+<!-- SOS BUTTON -->
+<button class="sos" onclick="doSOS()">SOS</button>
+
+<!-- NOTIFICATION PANEL -->
+<div class="notif-panel" id="nPanel">
+    <div class="np-head">
+        <div class="fw7">🔔 Notifications</div>
+        <button class="btn bg2 bsm" onclick="closeNotif()">✕ Close</button>
+    </div>
+    <div id="nItems"></div>
+</div>
+
+<!-- DANGER MODAL -->
+<div class="overlay" id="dModal">
+    <div class="modal modal-danger">
+        <div class="micon" style="background:rgba(255,23,68,.15);" id="mIco">🚨</div>
+        <div class="mtitle col-d" id="mTit">DANGER ZONE!</div>
+        <div class="mdesc" id="mDesc">You have entered a danger zone. Automatic SMS is being sent to your emergency contacts.</div>
+        <div class="sms-status-box">
+            <div class="fw7 fxs mb8">📤 Auto SMS Sending To:</div>
+            <div id="mSMSList"></div>
+        </div>
+        <div class="mactions">
+            <button class="btn bd" onclick="doSOS()">🆘 Full SOS</button>
+            <button class="btn bs" onclick="goEscape()">🚪 Escape</button>
+            <button class="btn bg2 bsm" onclick="closeModal('dModal')">Dismiss</button>
+        </div>
+    </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="overlay" id="payModal">
+    <div class="modal modal-success">
+        <div class="micon" style="background:rgba(0,230,118,.15);animation:safeGlow 2s infinite;">✅</div>
+        <div class="mtitle col-s">Payment Successful!</div>
+        <div class="mdesc" id="paySucc">Welcome to Pro! 4K Wireframe at all locations is now active.</div>
+        <button class="btn bs" onclick="closeModal('payModal')">🎉 Start Using Pro</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
